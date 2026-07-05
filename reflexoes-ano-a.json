@@ -1,0 +1,240 @@
+{
+  "_meta": {
+    "descricao": "Texto do Dia (Angelus) - reflexoes ancoradas no Evangelho do dia.",
+    "igreja": "Catolica Apostolica Romana (leccionario romano / CNBB Brasil)",
+    "ciclo_domingos": "Ano A (Mateus). Dias de semana repetem todo ano; domingos giram A/B/C.",
+    "lookup": "1) porData['MM-DD'] se o campo 'ref' bater com o Evangelho de hoje; 2) senao porEvangelho[ref normalizada]; 3) senao 'reflexao em breve'.",
+    "ref_normalizada": "minuscula e sem espacos (ex.: 'Mt 10, 16-23' -> 'mt10,16-23')",
+    "fontes": "Evangelho exibido ao vivo da liturgia (c) CNBB; reflexoes originais.",
+    "campos": "ref, dia, adulto, crianca, pergunta",
+    "cobertura": "Julho/2026 (05 a 31)."
+  },
+  "porData": {
+    "07-09": {
+      "ref": "Mt 10,7-15",
+      "dia": "Santa Paulina (Memória)",
+      "adulto": "Hoje a Igreja no Brasil celebra Santa Paulina, a primeira santa brasileira, que acolheu doentes, idosos e abandonados sem esperar nada em troca. O Evangelho de hoje dá a chave da vida dela: “De graça recebestes, de graça dai.” Tudo o que temos de melhor é dom recebido, feito para ser repartido.",
+      "crianca": "Santa Paulina, a primeira santa do Brasil, cuidava dos doentes e dos idosos com muito amor, sem querer nada em troca — como Jesus pediu: “de graça, deem de graça”.",
+      "pergunta": "Quem você pode ajudar hoje só por amor, como Santa Paulina?"
+    },
+    "07-11": {
+      "ref": "Mt 10,24-33",
+      "dia": "São Bento, abade (Memória)",
+      "adulto": "São Bento, pai dos monges do Ocidente, resumiu a vida cristã em “reza e trabalha” — fidelidade constante nas coisas de cada dia. Combina com o Evangelho de hoje, em que Jesus repete “não tenhais medo”: a fé se assume na constância, sem alarde e sem medo do que os outros pensam.",
+      "crianca": "São Bento ensinava a rezar e trabalhar com amor todos os dias. E Jesus disse: “não tenha medo!” — Deus cuida de cada um de nós com carinho.",
+      "pergunta": "Você pode começar ou terminar o seu dia com uma pequena oração, como São Bento ensinava?"
+    },
+    "07-15": {
+      "ref": "Mt 11,25-27",
+      "dia": "São Boaventura, bispo e doutor da Igreja (Memória)",
+      "adulto": "São Boaventura, doutor da Igreja e mestre franciscano, uniu grande sabedoria a um coração humilde — é o próprio Evangelho de hoje: o Pai revela seus mistérios “aos pequeninos”, não aos que se acham donos do saber. Conhecer a Deus pede menos orgulho e mais confiança de filho.",
+      "crianca": "São Boaventura era muito sábio, mas de coração humilde. Jesus disse que Deus mostra as suas coisas aos pequeninos, de coração simples.",
+      "pergunta": "Você pode pedir a Deus, de coração simples, que te ajude a entender o que é bom?"
+    },
+    "07-16": {
+      "ref": "Mt 12,46-50",
+      "dia": "Nossa Senhora do Carmo (Festa)",
+      "adulto": "Na festa de Nossa Senhora do Carmo, o Evangelho mostra Jesus dizendo que sua verdadeira família é “quem faz a vontade do Pai” — e ninguém a cumpriu tão perfeitamente quanto Maria. Ela é Mãe justamente pelo seu “sim” fiel. A devoção do escapulário é um lembrete simples de andar sob a proteção dela, imitando esse “sim”.",
+      "crianca": "Hoje é festa de Nossa Senhora do Carmo. Maria é a mãe que sempre fez o que Deus pediu, com todo amor, e cuida da gente como uma mãe carinhosa.",
+      "pergunta": "Você pode rezar uma Ave-Maria hoje pedindo ajuda a Nossa Senhora?"
+    },
+    "07-17": {
+      "ref": "Mt 12,1-8",
+      "dia": "Beato Inácio de Azevedo e companheiros, mártires (Memória)",
+      "adulto": "Hoje lembramos o Beato Inácio de Azevedo e seus companheiros, jesuítas mártires assassinados a caminho do Brasil por causa da fé. O Evangelho diz que Deus quer “misericórdia, e não sacrifício”: esses mártires não buscaram sofrer, mas amaram a ponto de dar a vida — por amor, não por aparência. A fé verdadeira mede-se pelo amor.",
+      "crianca": "O Beato Inácio de Azevedo e seus amigos deram a vida por amor a Jesus quando vinham para o Brasil. Eles nos ensinam a amar a Deus de verdade, com o coração.",
+      "pergunta": "Como você pode mostrar hoje, com gestos de bondade, que ama a Jesus de verdade?"
+    },
+    "07-22": {
+      "ref": "Jo 20,1-2.11-18",
+      "dia": "Santa Maria Madalena (Festa)",
+      "adulto": "Maria Madalena chega ao túmulo no escuro, chorando, e é a primeira a encontrar o Ressuscitado — que a chama pelo nome: “Maria”. Do choro ao anúncio, ela se torna “apóstola dos apóstolos”. Jesus também te chama pelo nome, mesmo no seu escuro, e te envia a anunciar que Ele vive.",
+      "crianca": "Maria Madalena estava muito triste procurando Jesus, e Ele apareceu vivo e a chamou pelo nome! A tristeza virou alegria, e ela saiu contando pra todos.",
+      "pergunta": "Quando você fica triste, lembra que Jesus te conhece pelo nome e está pertinho de você?"
+    },
+    "07-25": {
+      "ref": "Mt 20,20-28",
+      "dia": "São Tiago, Apóstolo (Festa)",
+      "adulto": "Na festa de São Tiago, a mãe pede lugares de honra para os filhos, e Jesus responde com a lógica invertida do Reino: “quem quiser ser o maior, seja servo” — pois o próprio Filho do Homem veio para servir e dar a vida. Grandeza cristã é serviço, não posto.",
+      "crianca": "São Tiago foi um dos amigos mais próximos de Jesus. Jesus ensinou que ser grande de verdade é ajudar e servir os outros, e não mandar.",
+      "pergunta": "Quem você pode servir hoje com alegria, ajudando sem esperar recompensa?"
+    },
+    "07-29": {
+      "ref": "Jo 11,19-27",
+      "dia": "Santos Marta, Maria e Lázaro (Memória)",
+      "adulto": "Diante da morte do irmão Lázaro, Marta ouve de Jesus a maior das promessas: “Eu sou a ressurreição e a vida” — e responde com fé firme: “Sim, Senhor, eu creio.” A fé de Marta não nega a dor; crê no meio dela. Também a nós Jesus pergunta, nas perdas: “acreditas nisto?”",
+      "crianca": "Marta era muito amiga de Jesus. Quando ficou triste porque seu irmão morreu, Jesus disse que Ele é mais forte que a morte e dá vida. E Marta confiou Nele.",
+      "pergunta": "Você confia que Jesus cuida de quem a gente ama, mesmo quando ficamos tristes?"
+    },
+    "07-31": {
+      "ref": "Mt 13,54-58",
+      "dia": "Santo Inácio de Loyola, presbítero (Memória)",
+      "adulto": "No Evangelho de hoje, os conterrâneos não reconhecem Jesus — “não é o filho do carpinteiro?” — e, por isso, se fecham à graça. Santo Inácio de Loyola foi o contrário: reconheceu Deus agindo na sua própria vida e passou a fazer tudo “para a maior glória de Deus”. A diferença está em não deixar o hábito cegar para o que Deus faz agora.",
+      "crianca": "As pessoas da cidade de Jesus não acreditaram nele porque o conheciam “de sempre”. Santo Inácio, ao contrário, percebeu Deus na sua vida e quis fazer tudo por amor a Ele.",
+      "pergunta": "Onde, nas coisas de sempre do seu dia, você pode perceber Deus hoje?"
+    }
+  },
+  "porEvangelho": {
+    "mt11,25-30": {
+      "ref": "Mt 11,25-30",
+      "dia": "14º Domingo do Tempo Comum",
+      "adulto": "O convite de Jesus é para quem está cansado — não o cansaço do corpo, mas o de carregar tudo sozinho: as contas, as preocupações, as cobranças que a gente mesmo se faz. Ele não promete uma vida sem peso; promete dividir o peso e ensinar um jeito mais leve de carregá-lo, o jeito dos humildes, que não precisam controlar tudo. Hoje, experimente entregar a Ele aquilo que mais aperta.",
+      "crianca": "Jesus chama quem está cansado e diz: “vem descansar comigo”. Quando algo está pesado ou difícil, a gente pode contar pra Ele e pedir ajuda — não estamos sozinhos.",
+      "pergunta": "O que está te deixando cansado ou triste hoje que você pode entregar pra Jesus?"
+    },
+    "mt9,18-26": {
+      "ref": "Mt 9,18-26",
+      "dia": "14ª Semana do Tempo Comum",
+      "adulto": "Duas fés ousadas no mesmo dia: um pai que se ajoelha em público pela filha e uma mulher que, no silêncio da multidão, apenas estende a mão para tocar o manto. Nenhum dos dois tinha garantia — tinham confiança, e chegaram perto assim mesmo. Jesus responde a quem se aproxima. Que situação “impossível” ou ferida escondida você ainda não levou a Ele?",
+      "crianca": "Uma mulher doente havia muito tempo só encostou na roupa de Jesus e ficou boa — e Jesus até fez uma menina voltar a viver. Ele tem carinho e poder pra cuidar da gente; basta chegar pertinho com confiança.",
+      "pergunta": "Você pode pedir a Jesus por alguém que está doente hoje?"
+    },
+    "mt9,32-38": {
+      "ref": "Mt 9,32-38",
+      "dia": "14ª Semana do Tempo Comum",
+      "adulto": "O que move Jesus é a compaixão — Ele olha a multidão e vê gente sem rumo, “como ovelhas sem pastor”, não um problema. E, em vez de resolver tudo sozinho, convida a rezar por mais trabalhadores para a messe. É um convite de mão dupla: rezar por quem cuida dos outros e perceber que, no seu pedaço, você também pode ser uma dessas mãos.",
+      "crianca": "Jesus curou um moço que não conseguia falar e ficou com dó das pessoas perdidas, como ovelhinhas sem pastor. Ele pediu pra rezarmos por mais ajudantes. A gente também pode ajudar e rezar pelos outros.",
+      "pergunta": "Quem você pode ajudar hoje, em casa ou na escola?"
+    },
+    "mt10,1-7": {
+      "ref": "Mt 10,1-7",
+      "dia": "14ª Semana do Tempo Comum",
+      "adulto": "Jesus não escolheu os mais preparados — escolheu doze homens comuns, com defeitos, e chamou cada um pelo nome. A Igreja nasce desse envio. E o mesmo vale pra você: Ele te chama pelo nome e te envia, do jeito que você é, para levar um pouco do Reino ao lugar onde já está. “Está próximo” quer dizer que o Reino cabe nos gestos pequenos de hoje.",
+      "crianca": "Jesus escolheu doze amigos, chamou cada um pelo nome e pediu que contassem a todos que Deus está pertinho. Ele também chama você pelo nome e quer a sua ajuda pra mostrar o amor Dele.",
+      "pergunta": "Como você pode mostrar o amor de Jesus a alguém hoje?"
+    },
+    "mt10,7-15": {
+      "ref": "Mt 10,7-15",
+      "dia": "14ª Semana do Tempo Comum",
+      "adulto": "“De graça recebestes, de graça dai.” Tudo o que temos de melhor — a fé, o amor, o perdão — foi recebido sem merecer, e a lógica do Reino é essa gratuidade: dar sem cobrar. Jesus manda os discípulos leves, confiando na Providência, e leva a paz à casa que os acolhe. O que você recebeu de graça e pode repartir hoje?",
+      "crianca": "Jesus mandou seus amigos cuidarem dos doentes e anunciarem que Deus está pertinho, e disse: “vocês receberam de graça, deem de graça”. Tudo de bom é presente de Deus pra repartir.",
+      "pergunta": "O que de bom você pode dar a alguém hoje sem esperar nada em troca?"
+    },
+    "mt10,16-23": {
+      "ref": "Mt 10,16-23",
+      "dia": "14ª Semana do Tempo Comum",
+      "adulto": "Seguir Jesus não é ingenuidade nem dureza: “prudentes como as serpentes e simples como as pombas” — sabedoria sem perder a bondade. Ele não esconde que haverá resistência, mas promete que não estaremos sozinhos na hora de dar a cara: o Espírito falará em nós. Onde a fé te custa hoje, Ele pede firmeza mansa, não briga.",
+      "crianca": "Jesus disse que às vezes fazer o bem é difícil, como uma ovelhinha no meio de lobos, mas que Ele sempre cuida da gente e até ajuda a saber o que falar. Dá pra ser bom e corajoso ao mesmo tempo.",
+      "pergunta": "Você já precisou ser corajoso pra fazer o certo? Jesus te ajuda nisso."
+    },
+    "mt10,24-33": {
+      "ref": "Mt 10,24-33",
+      "dia": "14ª Semana do Tempo Comum",
+      "adulto": "Três vezes Jesus repete: “não tenhais medo”. O medo do que os outros vão pensar é o que mais cala a fé; Ele lembra que o Pai conhece até o número dos nossos cabelos e cuida de cada um. Assumir Jesus “diante dos homens” costuma ser nas coisas pequenas — não esconder que se reza, que se perdoa, que se acredita. Onde o medo do julgamento alheio tem calado a sua fé?",
+      "crianca": "Jesus disse três vezes: “não tenha medo!”. Deus cuida tanto de você que sabe até quantos fios de cabelo você tem. A gente não precisa ter vergonha de amar a Deus.",
+      "pergunta": "O que te dá medo? Você pode contar pra Jesus, que cuida de você com carinho."
+    },
+    "mt10,34-11,1": {
+      "ref": "Mt 10,34-11,1",
+      "dia": "15ª Semana do Tempo Comum",
+      "adulto": "“Não vim trazer paz, mas a espada.” A frase assusta, mas fala do custo honesto de pôr Deus em primeiro lugar — às vezes isso divide opiniões, até dentro de casa. E, no entanto, Jesus fecha com ternura: quem der até “um copo de água fresca” não perderá a recompensa. O amor mais alto se prova nos gestos mais simples. Onde seguir Jesus te pede hoje uma escolha firme?",
+      "crianca": "Jesus disse que segui-Lo às vezes exige escolhas difíceis, mas que até um copo de água dado com amor Ele não esquece. As coisas pequenas feitas com amor valem muito.",
+      "pergunta": "Que gesto pequeno e carinhoso você pode fazer hoje por alguém?"
+    },
+    "mt11,20-24": {
+      "ref": "Mt 11,20-24",
+      "dia": "15ª Semana do Tempo Comum",
+      "adulto": "Jesus lamenta as cidades que viram tantos milagres e mesmo assim não se converteram. O perigo não é a falta de sinais, mas o coração que se acostuma com as graças e continua igual. A familiaridade pode nos deixar mornos. Que bênçãos você já recebeu e deixou passar, sem se deixar mudar por elas?",
+      "crianca": "Jesus ficou triste com cidades que viram muitas coisas boas mas não quiseram mudar. Deus faz o bem por nós todo dia; é bonito perceber e agradecer.",
+      "pergunta": "Que coisa boa aconteceu com você hoje pela qual pode agradecer a Deus?"
+    },
+    "mt11,25-27": {
+      "ref": "Mt 11,25-27",
+      "dia": "15ª Semana do Tempo Comum",
+      "adulto": "“Eu te louvo, Pai, porque revelaste estas coisas aos pequeninos.” Os mistérios de Deus alcançam o coração humilde, não o autossuficiente. Tornar-se “pequeno” — disponível, confiante, ensinável — é o que abre para conhecer o Pai no Filho. Onde você pode trocar o “eu sei tudo” por um coração mais simples diante de Deus?",
+      "crianca": "Jesus agradeceu ao Pai por mostrar as coisas de Deus aos pequeninos, de coração simples. Deus gosta de quem tem coração humilde e confiante, como as crianças.",
+      "pergunta": "Você pode agradecer a Deus hoje, de coração simples, por algo que Ele te deu?"
+    },
+    "mt12,46-50": {
+      "ref": "Mt 12,46-50",
+      "dia": "15ª Semana do Tempo Comum",
+      "adulto": "Jesus aponta para além dos laços de sangue: “quem faz a vontade de meu Pai, esse é meu irmão, irmã e mãe”. Pertencer à família de Jesus é oferecido a todos, pela vontade de Deus cumprida — uma proximidade mais profunda que o sangue. Em que escolha concreta de hoje você pode “fazer a vontade do Pai”?",
+      "crianca": "Jesus disse que quem faz o que Deus pede é como família dele — irmão, irmã, mãe. A gente fica bem pertinho de Jesus fazendo o bem que Deus gosta.",
+      "pergunta": "Que coisa boa você pode fazer hoje pra alegrar o coração de Deus?"
+    },
+    "mt12,1-8": {
+      "ref": "Mt 12,1-8",
+      "dia": "15ª Semana do Tempo Comum",
+      "adulto": "Os discípulos colhem espigas no sábado e Jesus os defende: “Misericórdia é o que eu quero, e não sacrifício.” As regras servem às pessoas e ao amor, não o contrário; Deus prefere um coração misericordioso à observância rígida que esquece o irmão. Onde você é tentado a pôr regras ou aparências acima da misericórdia?",
+      "crianca": "Jesus ensinou que Deus prefere um coração bondoso a só cumprir regras por fora. Ser gentil e ajudar vale mais do que aparecer.",
+      "pergunta": "Com quem você pode ser mais bondoso hoje?"
+    },
+    "mt12,14-21": {
+      "ref": "Mt 12,14-21",
+      "dia": "15ª Semana do Tempo Comum",
+      "adulto": "Enquanto tramam contra Ele, Jesus se retira em silêncio, cura a todos e não quer alarde — cumprindo Isaías: “a cana rachada não a quebrará, o pavio que ainda fumega não o apagará”. O poder de Deus é delicado: não esmaga o frágil, cuida dele. Onde você é hoje uma “cana rachada” que precisa dessa delicadeza — ou onde pode ser delicado com alguém frágil?",
+      "crianca": "A Bíblia diz que Jesus é tão bom que não quebra nem uma plantinha machucada. Ele cuida com jeitinho de quem está fraquinho ou triste.",
+      "pergunta": "Quem está precisando de um carinho ou de uma palavra boa sua hoje?"
+    },
+    "mt13,1-23": {
+      "ref": "Mt 13,1-23",
+      "dia": "15º Domingo do Tempo Comum",
+      "adulto": "O semeador joga a semente em todo tipo de terra — Deus não desiste de nenhum chão. A pergunta que fica não é sobre a semente (a Palavra é boa), mas sobre o solo: o que, em mim, sufoca o que Deus planta — a pressa, as preocupações, o coração endurecido pela rotina? Cuidar da terra é dar tempo e silêncio para a Palavra criar raiz.",
+      "crianca": "Jesus contou de um homem que jogou sementinhas: umas caíram no caminho, nas pedras, no meio do mato, e outras na terra boa, que deu muitos frutos. Nosso coração é como a terra: quando escuta Deus com carinho, cresce coisa boa.",
+      "pergunta": "O que você pode fazer pra deixar seu coração uma “terra boa” pra Deus?"
+    },
+    "mt13,24-43": {
+      "ref": "Mt 13,24-43",
+      "dia": "16º Domingo do Tempo Comum",
+      "adulto": "O joio cresce junto com o trigo, e o dono manda esperar até a colheita. Deus é paciente com a mistura de bem e mal — no mundo e em nós; não arranca às pressas, dá tempo para a conversão. E o Reino, como o grão de mostarda e o fermento, começa pequeno e escondido, mas transforma tudo. Onde você quer “arrancar joio” com pressa, em vez de confiar no tempo paciente de Deus?",
+      "crianca": "Jesus contou que o joio (mato ruim) cresce junto com o trigo bom, e Deus espera com paciência. Deus também tem paciência com a gente e nos dá tempo pra melhorar.",
+      "pergunta": "Em que você pode ter mais paciência hoje — com os outros ou com você mesmo?"
+    },
+    "mt13,44-52": {
+      "ref": "Mt 13,44-52",
+      "dia": "17º Domingo do Tempo Comum",
+      "adulto": "O Reino é um tesouro escondido e uma pérola preciosa: quem os encontra vende tudo, cheio de alegria, para tê-los. “Vender tudo” não é perda, é o melhor negócio — porque nada vale mais do que Deus. Você já encontrou algo que vale mais que tudo? E a sua vida mostra isso?",
+      "crianca": "Jesus disse que o Reino de Deus é como um tesouro tão bom que vale a pena dar tudo pra ter. Ficar perto de Deus é o maior tesouro que existe.",
+      "pergunta": "O que é mais precioso pra você? Deus quer ser o seu maior tesouro."
+    },
+    "mt12,38-42": {
+      "ref": "Mt 12,38-42",
+      "dia": "16ª Semana do Tempo Comum",
+      "adulto": "Pedem um sinal, e Jesus fala do “sinal de Jonas” — sua própria morte e ressurreição — dizendo que ali está “alguém maior que Jonas e que Salomão”. A fé não se constrói exigindo provas: o maior sinal é o próprio Cristo, já dado a nós. Você está esperando “sinais” em vez de confiar Naquele que já veio?",
+      "crianca": "Algumas pessoas queriam que Jesus fizesse um truque pra provar quem era. Mas o próprio Jesus já é o maior presente de Deus; a gente confia Nele.",
+      "pergunta": "Você confia em Jesus mesmo sem ver tudo? Isso alegra o coração Dele."
+    },
+    "mt13,10-17": {
+      "ref": "Mt 13,10-17",
+      "dia": "16ª Semana do Tempo Comum",
+      "adulto": "“Felizes os vossos olhos, porque veem.” Enxergar com o coração é um dom para quem se abre; muitos olham e não percebem. Vale pedir olhos que reconheçam Deus no comum de cada dia. Onde Deus pode estar falando com você, num lugar para o qual você olha mas ainda não vê de verdade?",
+      "crianca": "Jesus disse que são felizes os olhos que sabem ver as coisas de Deus. A gente pode pedir a Deus pra perceber Ele nas coisas do dia.",
+      "pergunta": "Onde você viu algo bonito hoje que pode ser um presente de Deus?"
+    },
+    "mt13,18-23": {
+      "ref": "Mt 13,18-23",
+      "dia": "16ª Semana do Tempo Comum",
+      "adulto": "Jesus explica a parábola do semeador: a Palavra dá fruto conforme o solo do coração. As preocupações e o fascínio das riquezas sufocam a semente; o coração bom escuta, entende e produz muito fruto. Como está a sua terra hoje — e o que anda sufocando a Palavra em você?",
+      "crianca": "Jesus explicou que a semente é a Palavra de Deus e nosso coração é a terra. Quando a gente escuta com carinho, cresce muito fruto bom.",
+      "pergunta": "O que você pode fazer pra escutar melhor o que Deus te diz?"
+    },
+    "mt13,31-35": {
+      "ref": "Mt 13,31-35",
+      "dia": "17ª Semana do Tempo Comum",
+      "adulto": "O grão de mostarda, tão pequeno, vira árvore; um pouco de fermento levanta toda a massa. Deus trabalha a partir do mínimo e do escondido — não despreze os começos pequenos: um pequeno bem seu pode crescer além do que você vê. Que pequena semente de bem você pode plantar hoje, confiando que Deus a faz crescer?",
+      "crianca": "Jesus disse que o Reino de Deus começa pequenininho, como uma sementinha, e cresce grandão. Coisas pequenas de bem crescem muito com Deus.",
+      "pergunta": "Que pequena boa ação você pode plantar hoje?"
+    },
+    "mt13,36-43": {
+      "ref": "Mt 13,36-43",
+      "dia": "17ª Semana do Tempo Comum",
+      "adulto": "Jesus explica o joio: o campo é o mundo, e no fim Deus fará justiça, e “os justos brilharão como o sol”. No meio da mistura de bem e mal, a tarefa é continuar semeando o bem e confiar no acerto final de Deus, sem desanimar com o joio ao redor. Como você pode “brilhar” um pouco de bem hoje, apesar do que há de errado à volta?",
+      "crianca": "Jesus explicou que no fim Deus separa o bem do mal, e os bons vão brilhar como o sol. Fazer o bem sempre vale a pena.",
+      "pergunta": "Como você pode “brilhar” fazendo o bem hoje?"
+    },
+    "mt13,47-53": {
+      "ref": "Mt 13,47-53",
+      "dia": "17ª Semana do Tempo Comum",
+      "adulto": "A rede recolhe peixes de todo tipo — o Reino acolhe a todos —, e no fim há a separação. E Jesus louva o discípulo que, como um bom pai de família, tira do seu tesouro “coisas novas e velhas”: fidelidade ao que se recebeu, aberta à novidade de Deus. Você consegue unir as duas coisas: guardar o que é bom e se abrir ao novo que Deus faz?",
+      "crianca": "Jesus falou de uma rede que pega peixes de todo tipo. Deus chama todo mundo pra perto Dele; cada pessoa é importante pra Ele.",
+      "pergunta": "Você pode acolher ou convidar alguém com carinho hoje, como Deus faz?"
+    },
+    "mt13,54-58": {
+      "ref": "Mt 13,54-58",
+      "dia": "17ª Semana do Tempo Comum",
+      "adulto": "Na sua própria terra, não reconhecem Jesus — “não é o filho do carpinteiro?” — e, por falta de fé, quase não há milagres ali. A familiaridade cegou-os para Deus, que veio no comum. Será que eu também deixo de ver Deus no que me é familiar — nas pessoas próximas, na vida de todo dia?",
+      "crianca": "Na cidade onde Jesus cresceu, as pessoas não acreditaram nele porque o conheciam “de sempre”. Às vezes Deus está pertinho, nas pessoas do dia a dia.",
+      "pergunta": "Em quem pertinho de você (família, amigos) você pode enxergar algo bom hoje?"
+    }
+  }
+}
