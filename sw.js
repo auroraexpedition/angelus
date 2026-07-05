@@ -1,7 +1,7 @@
 /* Angelus — service worker
    - App shell + reflexões embarcadas + CDN: cache-first (offline).
    - Liturgia (API) e fontes Google: stale-while-revalidate. */
-const CACHE = "angelus-v1";
+const CACHE = "angelus-v5";
 const SHELL = [
   "./",
   "./index.html",

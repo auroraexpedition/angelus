@@ -57,7 +57,11 @@ function liturgicalSeason(now) {
 }
 function sundayCycle(now) {
   const litYear = dayOnly(now) >= advent1Of(now.getFullYear()) ? now.getFullYear() + 1 : now.getFullYear();
-  return ["B", "A", "C"][litYear % 3];
+  return ["C", "A", "B"][litYear % 3];
+}
+function ferialCycle(now) { // dias de semana: Ano I (ímpar) / Ano II (par)
+  const litYear = dayOnly(now) >= advent1Of(now.getFullYear()) ? now.getFullYear() + 1 : now.getFullYear();
+  return litYear % 2 === 0 ? "II" : "I";
 }
 function corToTheme(cor) {
   const c = (cor || "").toLowerCase();
@@ -201,8 +205,129 @@ const MIST = {
 const SET_DO_DIA = ["gloriosos", "gozosos", "dolorosos", "gloriosos", "luminosos", "dolorosos", "gozosos"];
 const ORDEM_ROSARIO = ["gozosos", "luminosos", "dolorosos", "gloriosos"];
 
+const APP_URL = "https://auroraexpedition.github.io/angelus/";
+
+/* ================================================================== *
+ *  ORAÇÃO DO ANGELUS / REGINA CAELI (texto tradicional)
+ * ================================================================== */
+const ANGELUS_OR = {
+  nome: "Angelus",
+  passos: [
+    { v: "O Anjo do Senhor anunciou a Maria.", r: "E ela concebeu do Espírito Santo.", ave: true },
+    { v: "Eis aqui a serva do Senhor.", r: "Faça-se em mim segundo a vossa palavra.", ave: true },
+    { v: "E o Verbo se fez carne.", r: "E habitou entre nós.", ave: true },
+    { v: "Rogai por nós, Santa Mãe de Deus.", r: "Para que sejamos dignos das promessas de Cristo." },
+  ],
+  oremos: "Infundi, Senhor, a vossa graça em nossas almas, para que nós, que conhecemos, pelo anúncio do Anjo, a Encarnação do vosso Filho, cheguemos, por sua Paixão e Cruz, à glória da Ressurreição. Por Cristo, Senhor nosso. Amém.",
+};
+const REGINA_OR = {
+  nome: "Regina Caeli",
+  passos: [
+    { v: "Rainha do Céu, alegrai-vos, aleluia!", r: "Porque aquele que merecestes trazer em vosso seio, aleluia!" },
+    { v: "Ressuscitou como disse, aleluia!", r: "Rogai a Deus por nós, aleluia!" },
+    { v: "Exultai e alegrai-vos, ó Virgem Maria, aleluia!", r: "Porque o Senhor ressuscitou verdadeiramente, aleluia!" },
+  ],
+  oremos: "Ó Deus, que vos dignastes alegrar o mundo com a Ressurreição do vosso Filho, nosso Senhor Jesus Cristo, concedei-nos, vos pedimos, que, por sua Mãe, a Virgem Maria, alcancemos as alegrias da vida eterna. Por Cristo, Senhor nosso. Amém.",
+};
+
+/* ================================================================== *
+ *  LADAINHA DE NOSSA SENHORA (Ladainha Lauretana, texto tradicional)
+ * ================================================================== */
+const LADAINHA = {
+  abertura: [
+    ["Senhor, tende piedade de nós.", "Senhor, tende piedade de nós."],
+    ["Jesus Cristo, tende piedade de nós.", "Jesus Cristo, tende piedade de nós."],
+    ["Senhor, tende piedade de nós.", "Senhor, tende piedade de nós."],
+    ["Jesus Cristo, ouvi-nos.", "Jesus Cristo, ouvi-nos."],
+    ["Jesus Cristo, atendei-nos.", "Jesus Cristo, atendei-nos."],
+    ["Pai celeste, que sois Deus,", "tende piedade de nós."],
+    ["Filho, Redentor do mundo, que sois Deus,", "tende piedade de nós."],
+    ["Espírito Santo, que sois Deus,", "tende piedade de nós."],
+    ["Santíssima Trindade, que sois um só Deus,", "tende piedade de nós."],
+  ],
+  resposta: "rogai por nós.",
+  invocacoes: [
+    "Santa Maria", "Santa Mãe de Deus", "Santa Virgem das virgens",
+    "Mãe de Cristo", "Mãe da Igreja", "Mãe da misericórdia", "Mãe da divina graça",
+    "Mãe da esperança", "Mãe puríssima", "Mãe castíssima", "Mãe imaculada",
+    "Mãe amável", "Mãe admirável", "Mãe do bom conselho", "Mãe do Criador",
+    "Mãe do Salvador", "Virgem prudentíssima", "Virgem venerável", "Virgem louvável",
+    "Virgem poderosa", "Virgem clemente", "Virgem fiel", "Espelho de justiça",
+    "Sede de sabedoria", "Causa da nossa alegria", "Vaso espiritual",
+    "Vaso honorífico", "Vaso insigne de devoção", "Rosa mística", "Torre de Davi",
+    "Torre de marfim", "Casa de ouro", "Arca da aliança", "Porta do céu",
+    "Estrela da manhã", "Saúde dos enfermos", "Refúgio dos pecadores",
+    "Conforto dos migrantes", "Consoladora dos aflitos", "Auxílio dos cristãos",
+    "Rainha dos Anjos", "Rainha dos Patriarcas", "Rainha dos Profetas",
+    "Rainha dos Apóstolos", "Rainha dos Mártires", "Rainha dos Confessores",
+    "Rainha das Virgens", "Rainha de todos os Santos",
+    "Rainha concebida sem pecado original", "Rainha assunta ao Céu",
+    "Rainha do Santíssimo Rosário", "Rainha da família", "Rainha da paz",
+  ],
+  cordeiro: [
+    ["Cordeiro de Deus, que tirais os pecados do mundo,", "perdoai-nos, Senhor."],
+    ["Cordeiro de Deus, que tirais os pecados do mundo,", "ouvi-nos, Senhor."],
+    ["Cordeiro de Deus, que tirais os pecados do mundo,", "tende piedade de nós."],
+  ],
+  vr: { v: "Rogai por nós, Santa Mãe de Deus.", r: "Para que sejamos dignos das promessas de Cristo." },
+  oremos: "Concedei-nos, Senhor nosso Deus, gozar de contínua saúde de alma e de corpo; e, pela gloriosa intercessão da bem-aventurada sempre Virgem Maria, livrai-nos das tristezas presentes e dai-nos alcançar as alegrias eternas. Por Cristo, Senhor nosso. Amém.",
+};
+
+/* ================================================================== *
+ *  VIA-SACRA — 14 estações (cena e reflexão próprias)
+ * ================================================================== */
+const VS_COR = { color: "#5E4C86", soft: "#ECE6F3" };
+const VS_VERS = { v: "Nós vos adoramos, Senhor Jesus Cristo, e vos bendizemos.", r: "Porque pela vossa santa Cruz remistes o mundo." };
+const VS_ABERTURA = "Senhor Jesus, queremos acompanhar-vos no caminho da Cruz. Dai-nos um coração atento e agradecido, para aprender convosco a amar até o fim. Amém.";
+const VS_FINAL = "Senhor Jesus, que por nós carregastes a Cruz e nela destes a vida: gravai em nós o amor que contemplamos neste caminho, para que saibamos carregar as nossas cruzes com fé e ajudar os irmãos a carregar as suas. Amém.";
+const VIASACRA = [
+  { nome: "Jesus é condenado à morte",
+    cena: "Pilatos lava as mãos e entrega Jesus, inocente, à morte.",
+    reflexao: "Quantas vezes o medo da opinião alheia nos faz calar diante da injustiça. Senhor, dai-nos coragem para ficar do lado da verdade." },
+  { nome: "Jesus carrega a Cruz",
+    cena: "Jesus recebe o madeiro sobre os ombros feridos e começa a subida.",
+    reflexao: "Cada um tem a cruz de cada dia. Aceitá-la com amor, como Jesus, transforma o peso em caminho." },
+  { nome: "Jesus cai pela primeira vez",
+    cena: "O peso esmaga, e Jesus cai por terra — e se levanta.",
+    reflexao: "Cair não é o fim. O Senhor nos ensina a levantar, mesmo quando as forças parecem faltar." },
+  { nome: "Jesus encontra sua Mãe",
+    cena: "No caminho, os olhos de Jesus encontram os olhos de Maria.",
+    reflexao: "Nenhuma palavra: só amor e dor partilhada. Maria acompanha de perto cada filho que sofre." },
+  { nome: "Simão Cireneu ajuda Jesus a levar a Cruz",
+    cena: "Simão, que voltava do campo, é chamado a carregar a cruz com Jesus.",
+    reflexao: "O que parecia um fardo imposto tornou-se honra. Ajudar quem sofre é tocar o próprio Cristo." },
+  { nome: "Verônica enxuga o rosto de Jesus",
+    cena: "Uma mulher rompe a multidão e enxuga o rosto ferido do Senhor.",
+    reflexao: "Um gesto pequeno, uma coragem enorme. A compaixão sempre encontra um jeito de agir." },
+  { nome: "Jesus cai pela segunda vez",
+    cena: "De novo por terra, Jesus se ergue e continua.",
+    reflexao: "A perseverança do amor: seguir em frente mesmo quando tudo pede desistência." },
+  { nome: "Jesus consola as mulheres de Jerusalém",
+    cena: "Mesmo sofrendo, Jesus se volta para consolar as mulheres que choram.",
+    reflexao: "Ele pensa nos outros até dentro da própria dor. O amor verdadeiro se esquece de si." },
+  { nome: "Jesus cai pela terceira vez",
+    cena: "A queda mais dura, já tão perto do fim — e ainda assim Ele se levanta.",
+    reflexao: "Quando a fraqueza se repete, a misericórdia de Deus também se repete. Nunca é tarde para recomeçar." },
+  { nome: "Jesus é despojado de suas vestes",
+    cena: "Tiram de Jesus até a túnica; nada lhe resta.",
+    reflexao: "Despojado de tudo, permanece rico de amor. O essencial, ninguém pode tirar." },
+  { nome: "Jesus é pregado na Cruz",
+    cena: "Cravam na madeira as mãos que curaram e abençoaram.",
+    reflexao: "Presas, e mesmo assim abertas — para acolher o mundo inteiro." },
+  { nome: "Jesus morre na Cruz",
+    cena: "“Pai, em tuas mãos entrego o meu espírito.” E tudo se consuma.",
+    reflexao: "Silêncio. Aqui o amor chegou ao extremo. Vale ficar um instante calado diante da Cruz." },
+  { nome: "Jesus é descido da Cruz e entregue à sua Mãe",
+    cena: "O corpo de Jesus repousa nos braços de Maria.",
+    reflexao: "A Mãe recebe o Filho como o recebeu em Belém. A dor não teve a última palavra: ela guardou a esperança." },
+  { nome: "Jesus é sepultado",
+    cena: "Colocam Jesus no sepulcro novo, e a pedra é rolada.",
+    reflexao: "A semente é lançada à terra. O sábado silencioso prepara a manhã da Ressurreição." },
+];
+
 /* --- ícones -------------------------------------------------------- */
 const Ico = {
+  bell: (p) => (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M18 10a6 6 0 0 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg>),
   beads: (p) => (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 3v3"/><path d="M12 21a4 4 0 0 0 4-4c0-2-1.6-3-4-5s-4-3-4-5"/><path d="M12 21a4 4 0 0 1-4-4c0-2 1.6-3 4-5s4-3 4-5"/><circle cx="12" cy="4" r="1.4"/><circle cx="7.5" cy="8.5" r="1.1"/><circle cx="16.5" cy="8.5" r="1.1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/></svg>),
   book: (p) => (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 6.5C10.5 5 8 4.5 4 5v13c4-.5 6.5 0 8 1.5 1.5-1.5 4-2 8-1.5V5c-4-.5-6.5 0-8 1.5Z"/><path d="M12 6.5V20"/></svg>),
   sun: (p) => (<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...p}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>),
@@ -211,19 +336,51 @@ const Ico = {
   cross: (p) => (<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...p}><path d="M12 3v18M8 8h8"/></svg>),
 };
 
+/* --- tela sempre acesa durante a oração (Wake Lock) ----------------- */
+function useWakeLock(active) {
+  useEffect(() => {
+    if (!active || !("wakeLock" in navigator)) return;
+    let lock = null, alive = true;
+    const acquire = () => navigator.wakeLock.request("screen")
+      .then((l) => { if (alive) lock = l; else l.release().catch(() => {}); })
+      .catch(() => {});
+    acquire();
+    const onVis = () => { if (document.visibilityState === "visible") acquire(); };
+    document.addEventListener("visibilitychange", onVis);
+    return () => { alive = false; document.removeEventListener("visibilitychange", onVis); if (lock) lock.release().catch(() => {}); };
+  }, [active]);
+}
+
+/* --- retomar o terço de onde parou (salvo no aparelho) -------------- */
+const TERCO_KEY = "angelus.terco";
+function loadTercoSess() {
+  try {
+    const s = JSON.parse(localStorage.getItem(TERCO_KEY));
+    if (s && Array.isArray(s.setsKeys) && s.setsKeys.every((k) => MIST[k]) && s.pos > 0) return s;
+  } catch (e) {}
+  return null;
+}
+
 /* ================================================================== */
 function AngelusApp() {
   const [now, setNow] = useState(new Date());
   const [screen, setScreen] = useState("home");
+  const [fontScale, setFontScale] = useState(() => {
+    try { const v = parseFloat(localStorage.getItem("angelus.font")); return v >= 1 && v <= 1.5 ? v : 1; } catch (e) { return 1; }
+  });
   useEffect(() => { const id = setInterval(() => setNow(new Date()), 60000); return () => clearInterval(id); }, []);
+  useEffect(() => { try { localStorage.setItem("angelus.font", String(fontScale)); } catch (e) {} }, [fontScale]);
   const season = useMemo(() => liturgicalSeason(now), [now]);
 
   return (
     <div style={S.root}>
       <style>{CSS}</style>
-      <div style={S.shell}>
-        {screen === "home" && <Home season={season} now={now} go={setScreen} />}
-        {screen === "terco" && <Terco season={season} now={now} back={() => setScreen("home")} />}
+      <div style={{ ...S.shell, zoom: fontScale }}>
+        {screen === "home" && <Home season={season} now={now} go={setScreen} fontScale={fontScale} setFontScale={setFontScale} />}
+        {screen === "angelus" && <OracaoAngelus season={season} now={now} back={() => setScreen("home")} />}
+        {screen === "terco" && <Terco season={season} now={now} back={() => setScreen("home")} onLadainha={() => setScreen("ladainha")} />}
+        {screen === "ladainha" && <Ladainha season={season} back={() => setScreen("home")} />}
+        {screen === "viasacra" && <ViaSacra season={season} back={() => setScreen("home")} />}
         {screen === "jornalzinho" && <Jornalzinho season={season} now={now} back={() => setScreen("home")} />}
         {screen === "texto" && <TextoDoDia season={season} now={now} back={() => setScreen("home")} />}
       </div>
@@ -232,11 +389,14 @@ function AngelusApp() {
 }
 
 /* --- HOME ---------------------------------------------------------- */
-function Home({ season, now, go }) {
+function Home({ season, now, go, fontScale, setFontScale }) {
   const fullDate = `${WD[now.getDay()]}, ${now.getDate()} de ${MOL[now.getMonth()]}`;
   const setHoje = MIST[SET_DO_DIA[now.getDay()]];
+  const pascoa = season.label === "Páscoa";
   const items = [
+    { id: "angelus", icon: Ico.bell, title: "Oração do Angelus", sub: pascoa ? "No Tempo Pascal: Regina Caeli" : "Manhã, meio-dia e fim de tarde" },
     { id: "terco", icon: Ico.beads, title: "Terço & Rosário", sub: `Hoje: ${setHoje.nome.replace("Mistérios ", "")}` },
+    { id: "viasacra", icon: Ico.cross, title: "Via-Sacra", sub: "As 14 estações do caminho da Cruz" },
     { id: "jornalzinho", icon: Ico.book, title: "Jornalzinho", sub: "A liturgia de hoje, passo a passo" },
     { id: "texto", icon: Ico.sun, title: "Texto do dia", sub: "O Evangelho de hoje e uma reflexão" },
   ];
@@ -259,6 +419,15 @@ function Home({ season, now, go }) {
           </button>
         ))}
       </nav>
+      <div style={S.fontRow}>
+        <span style={S.fontLabel}>Tamanho da letra</span>
+        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+          <button aria-label="Diminuir letra" onClick={() => setFontScale(Math.max(1, +(fontScale - 0.125).toFixed(3)))}
+            style={{ ...S.fontBtn, opacity: fontScale <= 1 ? 0.4 : 1 }}>A−</button>
+          <button aria-label="Aumentar letra" onClick={() => setFontScale(Math.min(1.5, +(fontScale + 0.125).toFixed(3)))}
+            style={{ ...S.fontBtn, opacity: fontScale >= 1.5 ? 0.4 : 1 }}>A+</button>
+        </div>
+      </div>
       <footer style={S.footer}>“Reza e trabalha.” · Um companheiro de oração para cada dia.</footer>
     </>
   );
@@ -289,34 +458,77 @@ function construirPassos(setsKeys) {
   return p;
 }
 
-function Terco({ season, now, back }) {
+function Terco({ season, now, back, onLadainha }) {
   const setHojeKey = SET_DO_DIA[now.getDay()];
-  const [modo, setModo] = useState(null);         // null | "terco" | "rosario"
+  const [sess, setSess] = useState(null);          // { modo, setsKeys } | null
   const [pos, setPos] = useState(0);
   const [med, setMed] = useState(false);
+  const [saved, setSaved] = useState(loadTercoSess);
   const cardRef = useRef(null);
 
-  const setsKeys = modo === "rosario" ? ORDEM_ROSARIO : [setHojeKey];
-  const passos = useMemo(() => (modo ? construirPassos(setsKeys) : []), [modo]);
+  const passos = useMemo(() => (sess ? construirPassos(sess.setsKeys) : []), [sess]);
   const passo = passos[pos];
 
-  useEffect(() => { if (cardRef.current) cardRef.current.scrollTop = 0; }, [pos]);
+  // tela acesa enquanto reza
+  useWakeLock(!!sess && passo && passo.tipo !== "fim");
 
-  if (!modo) {
+  // salva a posição no aparelho (retomar depois); limpa ao concluir
+  useEffect(() => {
+    if (!sess) return;
+    try {
+      if (passo && passo.tipo === "fim") { localStorage.removeItem(TERCO_KEY); setSaved(null); }
+      else localStorage.setItem(TERCO_KEY, JSON.stringify({ modo: sess.modo, setsKeys: sess.setsKeys, pos, med, ts: Date.now() }));
+    } catch (e) {}
+  }, [sess, pos, med, passo]);
+
+  useEffect(() => { window.scrollTo(0, 0); if (cardRef.current) cardRef.current.scrollTop = 0; }, [pos]);
+
+  const start = (modo) => {
+    try { localStorage.removeItem(TERCO_KEY); } catch (e) {}
+    setSaved(null); setMed(false);
+    setSess({ modo, setsKeys: modo === "rosario" ? ORDEM_ROSARIO.slice() : [setHojeKey] });
+    setPos(0);
+  };
+  const resume = () => {
+    setSess({ modo: saved.modo, setsKeys: saved.setsKeys });
+    setPos(saved.pos); setMed(!!saved.med);
+  };
+
+  if (!sess) {
     const setH = MIST[setHojeKey];
+    // descreve a sessão salva, se houver
+    let savedDesc = null;
+    if (saved) {
+      const sp = construirPassos(saved.setsKeys)[saved.pos];
+      const setSalvo = MIST[saved.setsKeys[sp && sp.si != null ? sp.si : 0]];
+      const totalM = saved.setsKeys.length * 5;
+      const mAtual = sp && sp.si != null && sp.mi != null ? sp.si * 5 + sp.mi + 1 : null;
+      savedDesc = {
+        titulo: saved.modo === "rosario" ? "Rosário" : `Terço · ${setSalvo.nome.replace("Mistérios ", "")}`,
+        onde: mAtual ? `Mistério ${mAtual} de ${totalM}` : "no início",
+        cor: setSalvo.color,
+      };
+    }
     return (
       <>
         <TopBar title="Terço & Rosário" back={back} season={season} />
-        <div style={{ ...S.tercoIntro, borderColor: setH.color }}>
+        {savedDesc && (
+          <button onClick={resume} style={{ ...S.modeCard, borderLeft: `5px solid ${savedDesc.cor}`, background: "#FBF8F1" }}>
+            <span style={{ ...S.eyebrow, color: savedDesc.cor }}>Continuar de onde parou</span>
+            <span style={{ ...S.menuTitle, marginTop: 4 }}>{savedDesc.titulo}</span>
+            <span style={S.menuSub}>{savedDesc.onde} · toque para retomar</span>
+          </button>
+        )}
+        <div style={{ ...S.tercoIntro, borderColor: setH.color, marginTop: savedDesc ? 10 : 0 }}>
           <div style={{ ...S.eyebrow, color: setH.color }}>Mistérios de hoje ({WD[now.getDay()].toLowerCase()})</div>
           <div style={{ ...S.tercoIntroTitle, color: setH.color }}>{setH.nome}</div>
           <div style={S.tercoIntroSub}>Rezados às {setH.dias}.</div>
         </div>
-        <button onClick={() => { setModo("terco"); setPos(0); }} style={{ ...S.modeCard, borderLeft: `5px solid ${setH.color}` }}>
+        <button onClick={() => start("terco")} style={{ ...S.modeCard, borderLeft: `5px solid ${setH.color}` }}>
           <span style={{ ...S.menuTitle, color: setH.color }}>Rezar o Terço de hoje</span>
           <span style={S.menuSub}>As 5 dezenas dos {setH.nome.replace("Mistérios ", "")}.</span>
         </button>
-        <button onClick={() => { setModo("rosario"); setPos(0); }} style={S.modeCard}>
+        <button onClick={() => start("rosario")} style={S.modeCard}>
           <span style={S.menuTitle}>Rezar o Rosário completo</span>
           <span style={S.menuSub}>Os quatro conjuntos de mistérios · 20 dezenas.</span>
         </button>
@@ -326,7 +538,7 @@ function Terco({ season, now, back }) {
             <span style={{ ...S.knob, transform: med ? "translateX(20px)" : "translateX(0)" }} />
           </button>
         </label>
-        <footer style={S.footer}>A meditação pode ser ligada ou desligada também durante a reza.</footer>
+        <footer style={S.footer}>A meditação pode ser ligada ou desligada também durante a reza.{"\n"}A tela permanece acesa enquanto você reza.</footer>
       </>
     );
   }
@@ -340,14 +552,15 @@ function Terco({ season, now, back }) {
           <div style={S.doneTitle}>Terço concluído</div>
           <div style={S.doneText}>Que a Virgem Maria interceda por você e por quem você levou na oração.</div>
         </div>
-        <button onClick={() => { setModo(null); setPos(0); }} style={{ ...S.route, background: season.color, display: "block", textAlign: "center", marginTop: 6 }}>Rezar novamente</button>
-        <button onClick={back} style={{ ...S.modeCard, textAlign: "center", marginTop: 12 }}><span style={S.menuTitle}>Voltar ao início</span></button>
+        <button onClick={onLadainha} style={{ ...S.route, background: season.color, display: "block", textAlign: "center", marginTop: 6 }}>Rezar a Ladainha de Nossa Senhora</button>
+        <button onClick={() => { setSess(null); setPos(0); }} style={{ ...S.modeCard, textAlign: "center", marginTop: 12 }}><span style={S.menuTitle}>Rezar novamente</span></button>
+        <button onClick={back} style={{ ...S.modeCard, textAlign: "center" }}><span style={S.menuTitle}>Voltar ao início</span></button>
       </>
     );
   }
 
   // conteúdo do passo atual
-  const sk = passo.sk || setHojeKey;
+  const sk = passo.sk || sess.setsKeys[0];
   const set = MIST[sk];
   const cor = passo.fase ? season : { color: set.color, soft: set.soft };
   const mist = passo.tipo === "anuncio" || passo.mi != null ? set.lista[passo.mi] : null;
@@ -362,13 +575,13 @@ function Terco({ season, now, back }) {
   else if (passo.tipo === "salve") { titulo = "Salve-Rainha"; texto = OR.salve; legenda = "Encerramento"; }
   else if (passo.tipo === "final") { titulo = "Oração final"; texto = OR.final; legenda = "Encerramento"; }
 
-  const totalMist = setsKeys.length * 5;
+  const totalMist = sess.setsKeys.length * 5;
   const mistAtual = passo.si != null && passo.mi != null ? passo.si * 5 + passo.mi + 1 : null;
   const progresso = pos / (passos.length - 1);
 
   return (
     <>
-      <TopBar title={modo === "rosario" ? "Rosário" : "Terço"} back={back} season={cor} />
+      <TopBar title={sess.modo === "rosario" ? "Rosário" : "Terço"} back={back} season={cor} />
 
       {/* barra de progresso + meditação */}
       <div style={S.tercoTop}>
@@ -426,28 +639,43 @@ function Terco({ season, now, back }) {
 }
 
 function BeadTrail({ passo, cor }) {
-  // índice atual dentro da dezena: paense=0, ave n=n, gloria=11, fatima=11
+  // índice atual dentro da dezena: paense=0, ave n=n, gloria/fatima=11
   let cur = 0;
   if (passo.tipo === "paense") cur = 0;
   else if (passo.tipo === "ave") cur = passo.n;
   else if (passo.tipo === "gloria" || passo.tipo === "fatima") cur = 11;
-  const beads = [];
-  for (let i = 0; i <= 11; i++) {
-    const big = i === 0 || i === 11;
-    const state = i < cur ? "done" : i === cur ? "cur" : "todo";
-    beads.push(
-      <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        {i > 0 && <span style={{ ...S.beadLink, background: i <= cur ? cor.color : "#E4DCC9" }} />}
-        <span style={{
-          ...S.bead, width: big ? 15 : 12, height: big ? 15 : 12,
-          background: state === "done" ? cor.color : state === "cur" ? "#FBF8F1" : "#F0EADC",
-          borderColor: state === "todo" ? "#DDD3BE" : cor.color,
-          boxShadow: state === "cur" ? `0 0 0 4px ${cor.soft}` : "none",
-        }} />
-      </div>
-    );
-  }
-  return <div style={S.beadTrail}>{beads}</div>;
+
+  // serpentina horizontal (2 fileiras de 6): baixa, deixa a tela para a oração
+  const W = 340, H = 104, mx = 28, y1 = 30, y2 = 74, perRow = 6;
+  const gap = (W - 2 * mx) / (perRow - 1);
+  const pos = (i) => (i < perRow
+    ? { x: mx + i * gap, y: y1 }                   // 0..5  esquerda -> direita
+    : { x: W - mx - (i - perRow) * gap, y: y2 });  // 6..11 direita -> esquerda
+
+  const segs = [];
+  for (let i = 0; i < 11; i++) { const a = pos(i), b = pos(i + 1); segs.push({ a, b, done: i < cur }); }
+
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} style={S.trailSvg}>
+      {segs.map((s, i) => (
+        <line key={"l" + i} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y}
+          stroke={s.done ? cor.color : "#E4DCC9"} strokeWidth={s.done ? 4 : 3} strokeLinecap="round" />
+      ))}
+      {Array.from({ length: 12 }).map((_, i) => {
+        const p = pos(i), big = i === 0 || i === 11;
+        const state = i < cur ? "done" : i === cur ? "cur" : "todo";
+        const r = big ? 9 : 7;
+        return (
+          <g key={"b" + i}>
+            {state === "cur" && <circle cx={p.x} cy={p.y} r={r + 5} fill={cor.soft} />}
+            <circle cx={p.x} cy={p.y} r={r}
+              fill={state === "done" ? cor.color : state === "cur" ? "#FBF8F1" : "#F0EADC"}
+              stroke={state === "todo" ? "#DDD3BE" : cor.color} strokeWidth={2} />
+          </g>
+        );
+      })}
+    </svg>
+  );
 }
 
 /* ================================================================== *
@@ -469,17 +697,24 @@ function Jornalzinho({ season, now, back }) {
   }, [dia.getTime()]);
 
   const theme = (lit && corToTheme(lit.cor)) || season;
-  const cycle = sundayCycle(dia);
+  const cycle = dia.getDay() === 0 ? `ANO ${sundayCycle(dia)}` : `ANO ${ferialCycle(dia)}`;
   const L = lit?.leituras || {};
   const first = (x) => (Array.isArray(x) ? x[0] : x) || null;
   const dateBR = `${String(dia.getDate()).padStart(2, "0")}/${String(dia.getMonth() + 1).padStart(2, "0")}/${dia.getFullYear()}`;
+  const nomeLit = (lit?.liturgia || "").toLowerCase();
+  const isDom = nomeLit.includes("domingo");
+  const isSolen = nomeLit.includes("solenidade");
+  const isFesta = nomeLit.includes("festa");
+  const corRoxa = corToTheme(lit?.cor)?.label === "Roxo";
+  const temGloria = (isDom && !corRoxa) || isSolen || isFesta; // omitido no Advento/Quaresma
+  const temCredo = isDom || isSolen;
 
   return (
     <>
       <TopBar title="Jornalzinho" back={back} season={theme} />
       <div style={{ ...S.mast, borderColor: theme.color }}>
         <div style={S.mastEyebrow}>
-          <span>ANO {cycle}</span>
+          <span>{cycle}</span>
           <span style={{ color: theme.color, fontWeight: 700 }}>{(lit && corToTheme(lit.cor)?.label?.toUpperCase()) || season.label.toUpperCase()}</span>
           <span>{dateBR}</span>
         </div>
@@ -505,10 +740,11 @@ function Jornalzinho({ season, now, back }) {
             <PA pr="Senhor, tende piedade de nós." as="Senhor, tende piedade de nós." />
             <div style={S.small}>A fórmula pode variar conforme o celebrante.</div>
           </Fixed>
-          <Fixed title="Glória" theme={theme}>
-            <p style={S.pray}>Glória a Deus nas alturas, e paz na terra aos homens por Ele amados. Senhor Deus, rei dos céus, Deus Pai todo-poderoso: nós vos louvamos, nós vos bendizemos, nós vos adoramos, nós vos glorificamos, nós vos damos graças por vossa imensa glória. Senhor Jesus Cristo, Filho Unigênito, Senhor Deus, Cordeiro de Deus, Filho de Deus Pai. Vós que tirais o pecado do mundo, tende piedade de nós. Vós que tirais o pecado do mundo, acolhei a nossa súplica. Vós que estais à direita do Pai, tende piedade de nós. Só vós sois o Santo, só vós, o Senhor, só vós, o Altíssimo, Jesus Cristo, com o Espírito Santo, na glória de Deus Pai. Amém.</p>
-            <div style={S.small}>No Advento e na Quaresma o Glória é omitido.</div>
-          </Fixed>
+          {temGloria && (
+            <Fixed title="Glória" theme={theme}>
+              <p style={S.pray}>Glória a Deus nas alturas, e paz na terra aos homens por Ele amados. Senhor Deus, rei dos céus, Deus Pai todo-poderoso: nós vos louvamos, nós vos bendizemos, nós vos adoramos, nós vos glorificamos, nós vos damos graças por vossa imensa glória. Senhor Jesus Cristo, Filho Unigênito, Senhor Deus, Cordeiro de Deus, Filho de Deus Pai. Vós que tirais o pecado do mundo, tende piedade de nós. Vós que tirais o pecado do mundo, acolhei a nossa súplica. Vós que estais à direita do Pai, tende piedade de nós. Só vós sois o Santo, só vós, o Senhor, só vós, o Altíssimo, Jesus Cristo, com o Espírito Santo, na glória de Deus Pai. Amém.</p>
+            </Fixed>
+          )}
           <Prop n="2" title="Oração do Dia" theme={theme} body={lit.oracoes?.coleta} resp="Amém." />
 
           <Movement title="Liturgia da Palavra" theme={theme} />
@@ -517,9 +753,11 @@ function Jornalzinho({ season, now, back }) {
           {first(L.segundaLeitura) && <Reading n="5" theme={theme} label="2ª Leitura" it={first(L.segundaLeitura)} resp={["Palavra do Senhor.", "Graças a Deus!"]} />}
           <Prop n="6" title="Aclamação ao Evangelho" theme={theme} body="Aleluia, aleluia, aleluia." italic />
           <Reading n="7" theme={theme} label="Evangelho" it={first(L.evangelho)} gospel resp={["Palavra da Salvação.", "Glória a vós, Senhor!"]} />
-          <Fixed title="Profissão de Fé" theme={theme}>
-            <p style={S.pray}>Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos, ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.</p>
-          </Fixed>
+          {temCredo && (
+            <Fixed title="Profissão de Fé" theme={theme}>
+              <p style={S.pray}>Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos, ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.</p>
+            </Fixed>
+          )}
 
           <Movement title="Liturgia Eucarística" theme={theme} />
           <Prop n="8" title="Sobre as Oferendas" theme={theme} body={lit.oracoes?.oferendas} resp="Amém." />
@@ -572,8 +810,8 @@ function Psalm({ n, it, theme }) {
 const PA = ({ pr, as }) => (<div style={S.resp}><b>PR:</b> {pr} <b style={{ marginLeft: 6 }}>AS:</b> {as}</div>);
 function Fixed({ title, children, theme }) {
   return (
-    <details style={S.details}>
-      <summary style={{ ...S.summary, color: theme.color }}>{title} <span style={S.summaryHint}>textos fixos ▾</span></summary>
+    <details open style={S.details}>
+      <summary style={{ ...S.summary, color: theme.color }}>{title} <span style={S.summaryHint}>toque para recolher</span></summary>
       <div style={{ marginTop: 8 }}>{children}</div>
     </details>
   );
@@ -666,9 +904,213 @@ function TextoDoDia({ season, now, back }) {
             <div style={S.noteWarn}>A reflexão deste dia ainda está sendo preparada. O Evangelho acima é o texto de hoje.</div>
           )}
 
+          <button onClick={() => {
+            const refl = entrada ? (idade === "crianca" ? entrada.crianca : entrada.adulto) : "";
+            const partes = [`Evangelho do dia — ${ev.referencia}`];
+            if (lit?.liturgia) partes.push(lit.liturgia);
+            if (refl) partes.push("", refl);
+            partes.push("", `Reze com o Angelus: ${APP_URL}`);
+            const t = partes.join("\n");
+            if (navigator.share) navigator.share({ text: t }).catch(() => {});
+            else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank");
+          }} style={{ ...S.shareBtn, background: theme.color }}>
+            Compartilhar o texto do dia
+          </button>
+
           <footer style={S.footer}>Evangelho © CNBB (liturgia do dia) · reflexões próprias.</footer>
         </>
       )}
+    </>
+  );
+}
+
+/* ================================================================== *
+ *  ORAÇÃO DO ANGELUS (Regina Caeli no Tempo Pascal)
+ * ================================================================== */
+function OracaoAngelus({ season, now, back }) {
+  const pascoa = season.label === "Páscoa";
+  const [qual, setQual] = useState(pascoa ? "regina" : "angelus");
+  const P = qual === "regina" ? REGINA_OR : ANGELUS_OR;
+  return (
+    <>
+      <TopBar title="Oração do Angelus" back={back} season={season} />
+      <div style={{ ...S.mast, borderColor: season.color }}>
+        <div style={S.mastEyebrow}><span>MANHÃ · MEIO-DIA · FIM DE TARDE</span></div>
+        <div style={{ ...S.mastTitle, color: season.color }}>{P.nome}</div>
+        {pascoa && <div style={S.mastLit}>No Tempo Pascal reza-se o Regina Caeli em lugar do Angelus.</div>}
+      </div>
+      <div style={{ ...S.reflCard, borderColor: season.color }}>
+        {P.passos.map((p, i) => (
+          <div key={i} style={{ marginBottom: 14 }}>
+            <p style={S.vrLine}><b style={{ color: season.color }}>V.</b> {p.v}</p>
+            <p style={S.vrLine}><b style={{ color: season.color }}>R.</b> {p.r}</p>
+            {p.ave && <p style={{ ...S.vrAve, color: season.color }}>Ave-Maria…</p>}
+          </div>
+        ))}
+        <p style={S.vrLine}><b style={{ color: season.color }}>Oremos.</b> {P.oremos}</p>
+      </div>
+      <details style={{ ...S.details, marginTop: 14 }}>
+        <summary style={{ ...S.summary, color: season.color }}>Ave-Maria <span style={S.summaryHint}>texto completo</span></summary>
+        <p style={{ ...S.pray, marginTop: 8 }}>{OR.aveMaria}</p>
+      </details>
+      {pascoa && (
+        <button onClick={() => setQual(qual === "regina" ? "angelus" : "regina")} style={S.linkBtn}>
+          Ver {qual === "regina" ? "o Angelus" : "o Regina Caeli"}
+        </button>
+      )}
+      <footer style={S.footer}>Tradicionalmente rezado às 6h, ao meio-dia e às 18h, ao toque do sino.</footer>
+    </>
+  );
+}
+
+/* ================================================================== *
+ *  LADAINHA DE NOSSA SENHORA
+ * ================================================================== */
+function Ladainha({ season, back }) {
+  const cor = { color: "#B0883A", soft: "#F4ECD8" };
+  useWakeLock(true);
+  return (
+    <>
+      <TopBar title="Ladainha de Nossa Senhora" back={back} season={cor} />
+      <div style={{ ...S.mast, borderColor: cor.color }}>
+        <div style={S.mastEyebrow}><span>LADAINHA LAURETANA</span></div>
+        <div style={{ ...S.mastTitle, color: cor.color }}>Ladainha de Nossa Senhora</div>
+        <div style={S.mastLit}>A cada invocação, responde-se: “{LADAINHA.resposta}”</div>
+      </div>
+
+      {LADAINHA.abertura.map(([v, r], i) => (
+        <p key={"a" + i} style={S.litLine}><span>{v}</span> <i style={{ color: "#8A8272" }}>{r}</i></p>
+      ))}
+
+      <div style={{ ...S.movement, background: cor.soft, color: cor.color, marginTop: 16 }}>Invocações</div>
+      {LADAINHA.invocacoes.map((inv, i) => (
+        <p key={"i" + i} style={S.litLine}><span>{inv},</span> <i style={{ color: cor.color }}>{LADAINHA.resposta}</i></p>
+      ))}
+
+      <div style={{ ...S.movement, background: cor.soft, color: cor.color, marginTop: 16 }}>Cordeiro de Deus</div>
+      {LADAINHA.cordeiro.map(([v, r], i) => (
+        <p key={"c" + i} style={S.litLine}><span>{v}</span> <i style={{ color: "#8A8272" }}>{r}</i></p>
+      ))}
+
+      <div style={{ ...S.reflCard, borderColor: cor.color, marginTop: 16 }}>
+        <p style={S.vrLine}><b style={{ color: cor.color }}>V.</b> {LADAINHA.vr.v}</p>
+        <p style={S.vrLine}><b style={{ color: cor.color }}>R.</b> {LADAINHA.vr.r}</p>
+        <p style={{ ...S.vrLine, marginTop: 10 }}><b style={{ color: cor.color }}>Oremos.</b> {LADAINHA.oremos}</p>
+      </div>
+      <button onClick={back} style={{ ...S.modeCard, textAlign: "center", marginTop: 14 }}><span style={S.menuTitle}>Concluir</span></button>
+    </>
+  );
+}
+
+/* ================================================================== *
+ *  VIA-SACRA — 14 estações
+ * ================================================================== */
+function TrailDots({ total, cur, cor }) {
+  const perRow = Math.ceil(total / 2);
+  const W = 340, H = 104, mx = 24, y1 = 30, y2 = 74;
+  const gap = (W - 2 * mx) / (perRow - 1);
+  const pos = (i) => (i < perRow
+    ? { x: mx + i * gap, y: y1 }
+    : { x: W - mx - (i - perRow) * gap, y: y2 });
+  const segs = [];
+  for (let i = 0; i < total - 1; i++) { segs.push({ a: pos(i), b: pos(i + 1), done: i < cur }); }
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} style={S.trailSvg}>
+      {segs.map((s, i) => (
+        <line key={"l" + i} x1={s.a.x} y1={s.a.y} x2={s.b.x} y2={s.b.y}
+          stroke={s.done ? cor.color : "#E4DCC9"} strokeWidth={s.done ? 4 : 3} strokeLinecap="round" />
+      ))}
+      {Array.from({ length: total }).map((_, i) => {
+        const p = pos(i);
+        const state = i < cur ? "done" : i === cur ? "cur" : "todo";
+        const r = 7;
+        return (
+          <g key={"b" + i}>
+            {state === "cur" && <circle cx={p.x} cy={p.y} r={r + 5} fill={cor.soft} />}
+            <circle cx={p.x} cy={p.y} r={r}
+              fill={state === "done" ? cor.color : state === "cur" ? "#FBF8F1" : "#F0EADC"}
+              stroke={state === "todo" ? "#DDD3BE" : cor.color} strokeWidth={2} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function ViaSacra({ season, back }) {
+  const cor = VS_COR;
+  const [pos, setPos] = useState(0); // 0 abertura · 1..14 estações · 15 encerramento · 16 fim
+  const last = VIASACRA.length + 2;  // 16
+  useWakeLock(pos > 0 && pos < last);
+  useEffect(() => { window.scrollTo(0, 0); }, [pos]);
+  const next = () => setPos((x) => Math.min(x + 1, last));
+  const prev = () => setPos((x) => Math.max(x - 1, 0));
+
+  if (pos === last) {
+    return (
+      <>
+        <TopBar title="Via-Sacra concluída" back={back} season={cor} />
+        <div style={{ ...S.doneCard, borderColor: cor.color }}>
+          <div style={{ ...S.cross, color: cor.color }}>{Ico.cross({ width: 30, height: 30 })}</div>
+          <div style={S.doneTitle}>Via-Sacra concluída</div>
+          <div style={S.doneText}>Que o caminho da Cruz nos ensine a amar como Jesus amou.</div>
+        </div>
+        <button onClick={() => setPos(0)} style={{ ...S.modeCard, textAlign: "center", marginTop: 12 }}><span style={S.menuTitle}>Rezar novamente</span></button>
+        <button onClick={back} style={{ ...S.modeCard, textAlign: "center" }}><span style={S.menuTitle}>Voltar ao início</span></button>
+      </>
+    );
+  }
+
+  const est = pos >= 1 && pos <= VIASACRA.length ? VIASACRA[pos - 1] : null;
+  return (
+    <>
+      <TopBar title="Via-Sacra" back={back} season={cor} />
+      {est && (
+        <>
+          <div style={S.mistLabel}>
+            <span style={{ color: cor.color, fontWeight: 700 }}>Estação {pos}</span> de {VIASACRA.length}
+          </div>
+          <TrailDots total={VIASACRA.length} cur={pos - 1} cor={cor} />
+        </>
+      )}
+      <div onClick={next} style={{ ...S.prayerCard, borderColor: cor.color }}>
+        {pos === 0 && (
+          <>
+            <div style={{ ...S.prayerLegend, color: cor.color }}>Abertura</div>
+            <div style={{ ...S.prayerTitle, color: cor.color }}>Sinal da Cruz</div>
+            <p style={S.prayerText}>{OR.sinal}</p>
+            <p style={{ ...S.medRefl, marginTop: 12 }}>{VS_ABERTURA}</p>
+          </>
+        )}
+        {est && (
+          <>
+            <div style={{ ...S.eyebrow, color: cor.color }}>{pos}ª estação</div>
+            <div style={{ ...S.mistName, color: cor.color }}>{est.nome}</div>
+            <div style={{ marginTop: 10 }}>
+              <p style={S.vrLine}><b style={{ color: cor.color }}>V.</b> {VS_VERS.v}</p>
+              <p style={S.vrLine}><b style={{ color: cor.color }}>R.</b> {VS_VERS.r}</p>
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <p style={S.medCena}>{est.cena}</p>
+              <p style={S.medRefl}>{est.reflexao}</p>
+              <div style={{ ...S.fruto, color: cor.color, borderColor: cor.color }}>Pai-Nosso · Ave-Maria · Glória</div>
+            </div>
+          </>
+        )}
+        {pos === VIASACRA.length + 1 && (
+          <>
+            <div style={{ ...S.prayerLegend, color: cor.color }}>Encerramento</div>
+            <div style={{ ...S.prayerTitle, color: cor.color }}>Oração final</div>
+            <p style={S.prayerText}>{VS_FINAL}</p>
+            <p style={{ ...S.medHint }}>Pelas intenções do Santo Padre: Pai-Nosso, Ave-Maria e Glória.</p>
+          </>
+        )}
+        <div style={S.tapHint}>toque para continuar {Ico.chev({ width: 14, height: 14, style: { verticalAlign: "middle" } })}</div>
+      </div>
+      <div style={S.tercoControls}>
+        <button onClick={prev} disabled={pos === 0} style={{ ...S.ctrlBtn, opacity: pos === 0 ? 0.4 : 1 }}>Voltar</button>
+        <button onClick={next} style={{ ...S.ctrlBtn, ...S.ctrlBtnMain, background: cor.color }}>Continuar</button>
+      </div>
     </>
   );
 }
@@ -677,7 +1119,7 @@ function TextoDoDia({ season, now, back }) {
 function TopBar({ title, back, season }) {
   return (
     <div style={S.topbar}>
-      <button onClick={back} style={{ ...S.backBtn, color: season.color }}>{Ico.back()}</button>
+      <button onClick={back} aria-label="Voltar" style={{ ...S.backBtn, color: season.color }}>{Ico.back()}</button>
       <div style={S.topTitle}>{title}</div>
       <div style={{ width: 20 }} />
     </div>
@@ -733,12 +1175,10 @@ const S = {
   progWrap: { flex: 1, height: 6, borderRadius: 99, background: "#E7DFCD", overflow: "hidden" },
   progBar: { height: "100%", borderRadius: 99, transition: "width .25s" },
   medToggle: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 14, padding: "6px 12px", borderRadius: 999, border: "1.5px solid", fontWeight: 600 },
-  mistLabel: { fontSize: 15, color: "#6E6656", marginBottom: 12 },
-  beadTrail: { display: "flex", flexDirection: "column", alignItems: "center", marginBottom: 14 },
-  bead: { borderRadius: 999, border: "2px solid", display: "block" },
-  beadLink: { width: 2, height: 9, display: "block" },
+  mistLabel: { fontSize: 15, color: "#6E6656", marginBottom: 6 },
+  trailSvg: { width: "100%", height: "auto", display: "block", margin: "2px 0 10px" },
 
-  prayerCard: { background: CARD, border: "1px solid " + LINE, borderLeft: "5px solid", borderRadius: 16, padding: "20px 18px", cursor: "pointer", maxHeight: "48vh", overflowY: "auto" },
+  prayerCard: { background: CARD, border: "1px solid " + LINE, borderLeft: "5px solid", borderRadius: 16, padding: "18px 18px", cursor: "pointer" },
   prayerLegend: { fontSize: 13, letterSpacing: "0.12em", textTransform: "uppercase", fontWeight: 600, marginBottom: 4 },
   prayerTitle: { fontFamily: display, fontSize: 27, lineHeight: 1.1, marginBottom: 12 },
   prayerText: { fontSize: 21, lineHeight: 1.62, color: "#3A342D", margin: 0 },
@@ -782,6 +1222,16 @@ const S = {
   ageBtn: { flex: 1, padding: "9px 0", borderRadius: 999, fontSize: 16, fontWeight: 600, background: CARD, border: "1.5px solid " + LINE, color: "#6E6656" },
   reflCard: { background: CARD, border: "1px solid " + LINE, borderLeft: "5px solid", borderRadius: 14, padding: "16px 16px" },
   reflText: { fontSize: 19, lineHeight: 1.6, color: "#3A342D", margin: 0 },
+
+  /* oração do angelus / ladainha / via-sacra / extras */
+  vrLine: { fontSize: 19, lineHeight: 1.55, color: "#3A342D", margin: "0 0 4px" },
+  vrAve: { fontSize: 17, fontStyle: "italic", margin: "6px 0 0", fontWeight: 500 },
+  litLine: { fontSize: 18, lineHeight: 1.55, color: "#3A342D", margin: "0 0 7px" },
+  linkBtn: { display: "block", width: "100%", textAlign: "center", marginTop: 12, padding: "11px 0", borderRadius: 11, fontSize: 16, fontWeight: 600, background: CARD, border: "1px solid " + LINE, color: INK },
+  shareBtn: { display: "block", width: "100%", textAlign: "center", marginTop: 14, padding: "13px 0", borderRadius: 12, fontSize: 17, fontWeight: 600, color: "#FBF8F1" },
+  fontRow: { display: "flex", alignItems: "center", justifyContent: "space-between", background: CARD, border: "1px solid " + LINE, borderRadius: 12, padding: "10px 14px", marginTop: 4 },
+  fontLabel: { fontSize: 15.5, color: "#6E6656" },
+  fontBtn: { width: 46, height: 36, borderRadius: 9, background: PARCH, border: "1px solid " + LINE, fontSize: 16, fontWeight: 700, color: INK },
 };
 
 /* --- montagem + service worker (PWA) --- */

@@ -7,18 +7,26 @@ oficial ao vivo (e ficam em cache para uso posterior).
 
 ## Seções
 
+- **Oração do Angelus** — a oração que dá nome ao app (manhã, meio-dia e
+  fim de tarde). No Tempo Pascal, mostra automaticamente o **Regina Caeli**.
 - **Terço & Rosário** — trilha de contas, uma oração por vez (um toque avança).
   Reconhece o dia da semana e abre no conjunto de mistérios certo
   (Gozosos seg/sáb, Dolorosos ter/sex, Gloriosos qua/dom, Luminosos qui).
   Dois modos: **Terço** (5 dezenas do dia) e **Rosário** (os 4 conjuntos,
   20 dezenas). Orações completas. Botão de **meditação on/off**, trocável
-  durante a reza (cena do Evangelho em resumo próprio + reflexão + fruto).
-  Encerra com Salve-Rainha + oração final. A cor acompanha o mistério.
+  durante a reza. Encerra com Salve-Rainha + oração final e oferece a
+  **Ladainha de Nossa Senhora**. **Retoma de onde parou** (posição salva no
+  aparelho) e mantém a **tela acesa** durante a reza (Wake Lock).
+- **Via-Sacra** — as 14 estações do caminho da Cruz, com versículo
+  tradicional e meditações próprias, na mesma trilha do terço.
 - **Jornalzinho** — a liturgia do dia (antífonas, orações, leituras, salmo,
   evangelho), buscada da API pública `liturgia.up.railway.app`. Textos
-  litúrgicos © CNBB. A cor litúrgica vem da própria API.
+  litúrgicos © CNBB. Glória e Credo aparecem apenas nos dias em que se rezam.
 - **Texto do dia** — o Evangelho do dia + uma **reflexão própria**, com chave
-  **adulto / criança**. As reflexões estão em `reflexoes-ano-a.json`.
+  **adulto / criança**, e botão de **compartilhar** (WhatsApp) com o link do app.
+
+Na tela inicial há ainda o ajuste de **tamanho da letra (A− / A+)**,
+lembrado pelo aparelho.
 
 ## Reflexões (reflexoes-ano-a.json)
 
