@@ -393,6 +393,15 @@ function Home({ season, now, go, fontScale, setFontScale }) {
   const fullDate = `${WD[now.getDay()]}, ${now.getDate()} de ${MOL[now.getMonth()]}`;
   const setHoje = MIST[SET_DO_DIA[now.getDay()]];
   const pascoa = season.label === "Páscoa";
+  const [visitas, setVisitas] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("https://angelus-app.goatcounter.com/counter/TOTAL.json")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d && d.count) setVisitas(String(d.count).trim()); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
   const items = [
     { id: "angelus", icon: Ico.bell, title: "Oração do Angelus", sub: pascoa ? "No Tempo Pascal: Regina Caeli" : "Manhã, meio-dia e fim de tarde" },
     { id: "terco", icon: Ico.beads, title: "Terço & Rosário", sub: `Hoje: ${setHoje.nome.replace("Mistérios ", "")}` },
@@ -428,7 +437,10 @@ function Home({ season, now, go, fontScale, setFontScale }) {
             style={{ ...S.fontBtn, opacity: fontScale >= 1.5 ? 0.4 : 1 }}>A+</button>
         </div>
       </div>
-      <footer style={S.footer}>“Reza e trabalha.” · Um companheiro de oração para cada dia.</footer>
+      <footer style={S.footer}>
+        “Reza e trabalha.” · Um companheiro de oração para cada dia.
+        {visitas && <span style={{ display: "block", marginTop: 4 }}>{visitas} visitas</span>}
+      </footer>
     </>
   );
 }
@@ -792,7 +804,10 @@ function Reading({ n, label, it, resp, gospel, theme }) {
       <div style={S.secHead}><NumBadge n={n} theme={theme} /><span style={{ ...S.secTitle, color: theme.color }}>{label} <span style={S.ref}>{it.referencia}</span></span></div>
       {it.titulo && <div style={S.readingTitle}>{it.titulo}.</div>}
       <p style={S.pray}>{it.texto}</p>
-      <div style={S.resp}><b>{gospel ? "PR" : "—"}:</b> {resp[0]} &nbsp; <b>AS:</b> {resp[1]}</div>
+      <div style={S.resp}>
+        <div><b>{gospel ? "PR" : "—"}:</b> {resp[0]}</div>
+        <div><b>AS:</b> {resp[1]}</div>
+      </div>
     </div>
   );
 }
@@ -807,7 +822,12 @@ function Psalm({ n, it, theme }) {
     </div>
   );
 }
-const PA = ({ pr, as }) => (<div style={S.resp}><b>PR:</b> {pr} <b style={{ marginLeft: 6 }}>AS:</b> {as}</div>);
+const PA = ({ pr, as }) => (
+  <div style={{ ...S.resp, marginBottom: 8 }}>
+    <div><b>PR:</b> {pr}</div>
+    <div><b>AS:</b> {as}</div>
+  </div>
+);
 function Fixed({ title, children, theme }) {
   return (
     <details open style={S.details}>

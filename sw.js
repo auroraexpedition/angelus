@@ -1,7 +1,7 @@
 /* Angelus — service worker
    - App shell + reflexões embarcadas + CDN: cache-first (offline).
    - Liturgia (API) e fontes Google: stale-while-revalidate. */
-const CACHE = "angelus-v5";
+const CACHE = "angelus-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -46,6 +46,9 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
+
+  // Terceiros (contador de acessos etc.): deixa passar direto, sem interceptar
+  if (url.origin !== location.origin && !url.hostname.includes("cdnjs.cloudflare.com")) return;
 
   // App shell / demais GET: cache-first
   e.respondWith(
